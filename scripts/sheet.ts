@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { downloadCSV } from '@yunlefun/feishu'
+import process from 'node:process'
 
 import consola from 'consola'
 import fs from 'fs-extra'
@@ -11,7 +11,7 @@ import { convertCSVToJSON, getCSVFilePath, sleep } from './utils'
 /**
  * Download all dataset CSV files
  */
-export async function downloadAllCSV() {
+async function downloadAllCSV(downloadCSV: typeof import('@yunlefun/feishu').downloadCSV) {
   for (const collection of collectionTOC) {
     const csvFilePath = getCSVFilePath(collection.id)
     const sub_id = collection.sheet_id
@@ -29,6 +29,15 @@ export async function downloadAllCSV() {
 }
 
 export async function main() {
+  const branch = process.env.CF_PAGES_BRANCH?.trim()
+  const isPreview = process.env.CF_PAGES === '1' && branch && branch !== 'main'
+  if (isPreview && !process.env.FEISHU_APP_ID && !process.env.FEISHU_APP_SECRET) {
+    consola.info('Pages preview: converting the checked-in CSV files without syncing Feishu.')
+    return
+  }
+
+  // The Feishu client validates its credentials at import time.
+  const { downloadCSV } = await import('@yunlefun/feishu')
   await fs.ensureDir(config.csvDataPath)
 
   // 下载合集目录
@@ -42,7 +51,7 @@ export async function main() {
   await convertCSVToJSON(tocCSVFilePath)
 
   consola.start('Downloading all dataset CSV files ... 🚀')
-  await downloadAllCSV()
+  await downloadAllCSV(downloadCSV)
 }
 
 main()
