@@ -11,16 +11,20 @@
     "dev": "nuxi dev",
     "convert": "tsx scripts/convert.ts",
     "sheet": "tsx scripts/sheet.ts",
-    "generate": "nuxi generate",
+    "generate": "npm run convert && nuxi generate",
     "prepare": "nuxi prepare",
     "preview": "nuxi preview",
     "start": "node .output/server/index.mjs",
     "start:generate": "npx serve .output/public",
     "lint": "eslint .",
+    "test:navigation": "tsx --test test/navigation.test.ts",
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "konsta": "^5.0.7"
+    "@yunlefun/ui": "0.6.0",
+    "konsta": "^5.0.7",
+    "vue": "3.5.29",
+    "vue-router": "4.6.4"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^7.6.1",

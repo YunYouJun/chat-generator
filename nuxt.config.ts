@@ -48,6 +48,8 @@ export default defineNuxtConfig({
   css: [
     '@unocss/reset/tailwind.css',
     'konsta/vue/theme.css',
+    '@yunlefun/ui/css',
+    '@yunlefun/ui/navigation.css',
     '~/styles/css-vars.css',
     '~/styles/index.css',
     '~/styles/markdown.css',

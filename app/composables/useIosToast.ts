@@ -14,7 +14,8 @@ export function useIosToast() {
   function add(msg: ToastMessage) {
     const id = ++toastId
     const toast = { ...msg, id, visible: false }
-    toasts.value.push(toast)
+    // Web and native copy actions share a single position above the active tab bar.
+    toasts.value = [toast]
 
     requestAnimationFrame(() => {
       const t = toasts.value.find(t => t.id === id)

@@ -16,7 +16,7 @@ useHead({
     // 否则手动切暗色、系统仍为亮色时，顶部会停留在亮色 meta（白）。
     {
       name: 'theme-color',
-      content: computed(() => (isDark.value ? '#1b263b' : '#ffffff')),
+      content: computed(() => (isDark.value ? '#141d2b' : '#ffffff')),
     },
   ],
 })

@@ -9,10 +9,10 @@
   overflow: hidden;
 }
 
-/* Keep Konsta notifications above the fixed 50px tab bar and safe area. */
+/* Use the same bottom inset as the current navigation layout. */
 .k-app .k-toast {
   inset-inline: 12px;
-  bottom: calc(var(--sab) + 64px);
+  bottom: calc(var(--sab) + var(--cg-tabbar-space) + 8px);
   z-index: 100;
   pointer-events: none;
 }
@@ -33,6 +33,6 @@
 
 @media (min-width: 761px) {
   .k-app .k-toast {
-    bottom: 26px;
+    bottom: calc(var(--sab) + 26px);
   }
 }

@@ -1,54 +1,42 @@
+/* Keep Chat's component aliases bound to the active YunLeFun color scheme. */
 :root {
   color-scheme: light;
-  --cg-c-bg: #f2f6fd;
-  --cg-c-text: #101d39;
-  --c-bg-chat: #e5eefc;
-  --cg-line: #dce5f2;
-  --cg-soft: #f5f8fe;
-  --cg-accent-soft: #e7efff;
-  --cg-border: #c5d3e9;
-  --cg-primary: #215ef5;
-  --cg-bubble: #367bfc;
+  --cg-c-bg: var(--ylf-c-bg);
+  --cg-c-text: var(--ylf-c-text);
+  --c-bg-chat: var(--ylf-c-surface-inset);
+  --cg-line: var(--ylf-c-border);
+  --cg-soft: var(--ylf-c-surface-raised);
+  --cg-accent-soft: var(--ylf-c-brand-soft);
+  --cg-border: var(--ylf-c-border-control);
+  --cg-primary: var(--ylf-c-brand);
+  --cg-bubble: var(--ylf-c-brand);
   --cg-gutter: clamp(16px, 4vw, 48px);
   --cg-width: 1080px;
   --cg-gap: 20px;
   --cg-panel-pad: 22px;
-  --ios-blue: #205aea;
-  --ios-green: #219765;
-  --ios-orange: #ff9500;
-  --ios-red: #ea3a46;
-  --ios-teal: #5ac8fa;
+  --cg-tabbar-space: 0px;
+  --ios-blue: var(--ylf-c-brand);
+  --ios-green: var(--ylf-status-success-text);
+  --ios-orange: var(--ylf-status-warning-text);
+  --ios-red: var(--ylf-status-danger-text);
+  --ios-teal: var(--ylf-status-info-text);
   --ios-label: var(--cg-c-text);
-  --ios-secondary-label: #566785;
-  --ios-tertiary-label: #687995;
+  --ios-secondary-label: var(--ylf-c-text-2);
+  --ios-tertiary-label: var(--ylf-c-text-3);
   --ios-separator: var(--cg-line);
   --ios-grouped-bg: var(--cg-c-bg);
-  --ios-card-bg: #fff;
-  --ios-glass-bg: rgba(255, 255, 255, 0.89);
+  --ios-card-bg: var(--ylf-c-surface);
+  --ios-glass-bg: var(--ylf-glass-chrome-bg);
   --ios-glass-border: var(--cg-line);
-  --ios-radius-sm: 8px;
-  --ios-radius-md: 12px;
-  --ios-radius-lg: 18px;
-  --sat: env(safe-area-inset-top, 0px);
-  --sab: env(safe-area-inset-bottom, 0px);
+  --ios-radius-sm: var(--ylf-radius-sm);
+  --ios-radius-md: var(--ylf-radius);
+  --ios-radius-lg: var(--ylf-panel-radius);
+  --sat: var(--ylf-host-top, env(safe-area-inset-top, 0px));
+  --sab: var(--ylf-host-bottom, env(safe-area-inset-bottom, 0px));
 }
 
 html.dark {
   color-scheme: dark;
-  --cg-c-bg: #101623;
-  --cg-c-text: #edf3ff;
-  --c-bg-chat: #141e31;
-  --cg-line: #2c3b54;
-  --cg-soft: #151f32;
-  --cg-accent-soft: #22385e;
-  --cg-border: #405370;
-  --cg-bubble: #2664d8;
-  --ios-blue: #88b3ff;
-  --ios-red: #ff7781;
-  --ios-secondary-label: #b1bfd6;
-  --ios-tertiary-label: #98a9c2;
-  --ios-card-bg: #1b263b;
-  --ios-glass-bg: rgba(27, 38, 59, 0.94);
 }
 
 @media (max-width: 760px) {
@@ -56,6 +44,12 @@ html.dark {
     --cg-gap: 14px;
     --cg-panel-pad: 16px;
     --cg-gutter: 14px;
-    --ios-radius-lg: 16px;
+    --cg-tabbar-space: 60px;
+    --ios-radius-lg: var(--ylf-radius);
   }
+}
+
+/* The native tab bar is outside the web viewport. */
+html.ylf-native {
+  --cg-tabbar-space: 0px;
 }
