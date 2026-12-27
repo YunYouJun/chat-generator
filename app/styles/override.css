@@ -9,6 +9,28 @@
   overflow: hidden;
 }
 
+/* Keep Konsta notifications above the fixed 50px tab bar and safe area. */
+.k-app .k-toast {
+  inset-inline: 12px;
+  bottom: calc(var(--sab) + 64px);
+  z-index: 100;
+  pointer-events: none;
+}
+
+.k-app .k-toast > div {
+  padding: 10px 14px;
+  border-radius: var(--ios-radius-lg);
+  background: var(--ios-card-bg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  font-size: 14px;
+  text-wrap: balance;
+}
+
+.k-app .k-toast:not(.pointer-events-none) button {
+  margin-inline-start: 12px;
+  pointer-events: auto;
+}
+
 /* iOS toast notification */
 .ios-toast {
   position: fixed;

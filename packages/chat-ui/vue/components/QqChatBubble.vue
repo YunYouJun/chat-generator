@@ -8,6 +8,18 @@ const props = defineProps<{
   message: ChatMessageItem
 }>()
 
+const emit = defineEmits<{
+  /**
+   * click bubble to copy its content
+   */
+  copy: [content: string]
+}>()
+
+function onBubbleClick() {
+  if (props.message.content)
+    emit('copy', props.message.content)
+}
+
 const isUser = computed(() => {
   return props.sender?.type === 'user'
 })
@@ -84,14 +96,18 @@ const iAvatar = computed(() => {
           v-if="message.banned"
           class="i-ri-error-warning-fill text-base text-#f74c30"
         />
-        <div
-          class="qq-chat-bubble flex-1 rounded-lg p-2"
+        <button
+          type="button"
+          :disabled="!message.content"
+          :aria-label="message.content ? `复制消息：${message.content}` : undefined"
+          class="qq-chat-bubble flex-1 select-text rounded-lg p-2 transition enabled:cursor-pointer enabled:active:op-70"
           text="sm left"
           dark="bg-#262626 text-white"
           :class="{
             'bg-#4397f7 text-white': isUser,
             'bg-white text-black': !isUser,
           }"
+          @click="onBubbleClick"
         >
           <span v-if="message.content">
             {{ message.content }}
@@ -99,7 +115,7 @@ const iAvatar = computed(() => {
           <span v-else>
             &nbsp;
           </span>
-        </div>
+        </button>
       </div>
     </div>
 
