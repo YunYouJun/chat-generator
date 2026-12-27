@@ -14,6 +14,8 @@ export interface NavigationTab extends NavigationItem {
 
 export interface CloudNavigation {
   title: string
+  /** Omit to let the host follow its own system appearance. */
+  appearance?: 'light' | 'dark'
   tabs: readonly NavigationTab[]
   menu: readonly NavigationItem[]
 }
@@ -35,6 +37,7 @@ export function navigationPayload(config: CloudNavigation, pathname: string) {
   return {
     version: 1,
     title: config.title,
+    ...(config.appearance ? { appearance: config.appearance } : {}),
     tabs: config.tabs.map(nativeItem),
     menu: config.menu.map(nativeItem),
     selectedTab: tab.id,

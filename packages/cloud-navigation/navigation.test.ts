@@ -32,6 +32,12 @@ test('wire payload omits all application data, routes and web-only icons', () =>
   assert.equal(navigationPayload(chatNavigation(true), '/user')?.menu[1]?.title, '切换为浅色')
 })
 
+test('only explicit preferences override the system appearance', () => {
+  assert.equal(navigationPayload(chatNavigation(true, 'system'), '/')?.appearance, undefined)
+  assert.equal(navigationPayload(chatNavigation(false, 'light'), '/')?.appearance, 'light')
+  assert.equal(navigationPayload(chatNavigation(true, 'dark'), '/')?.appearance, 'dark')
+})
+
 test('tab events use local destinations and only known IDs in their own group', () => {
   const paths: string[] = []
   const actions: string[] = []

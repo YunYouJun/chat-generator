@@ -2,9 +2,11 @@
 import type { CloudNavigation } from '~~/packages/cloud-navigation'
 import { appName } from '../constants'
 
-export function chatNavigation(dark: boolean) {
+export function chatNavigation(dark: boolean, preference = 'system') {
+  const appearance: CloudNavigation['appearance'] = preference === 'light' || preference === 'dark' ? preference : undefined
   return {
     title: appName,
+    appearance,
     tabs: [
       { id: 'library', path: '/', sections: ['/dataset'], title: '合集', icon: 'square.stack', webIcon: 'i-ri-stack-line' },
       { id: 'edit', path: '/user', title: '编辑', icon: 'square.and.pencil', webIcon: 'i-ri-pencil-line' },

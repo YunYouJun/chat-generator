@@ -4,7 +4,7 @@ import { chatNavigation } from '~/config/navigation'
 
 const color = useColorMode()
 const { openGuide, closeGuide, showGuide, hasSeenGuide } = useGuide()
-const config = computed(() => chatNavigation(color.value === 'dark'))
+const config = computed(() => chatNavigation(color.value === 'dark', color.preference))
 
 function runAction(id: string) {
   if (id === 'help')
