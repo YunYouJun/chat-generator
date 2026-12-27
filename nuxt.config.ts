@@ -3,6 +3,7 @@ import process from 'node:process'
 import tailwindcss from '@tailwindcss/vite'
 import { pwa } from './app/config/pwa'
 import { appDescription } from './app/constants/index'
+import collections from './packages/datasets/toc.json'
 
 // commit ref
 // 获取当前 commit hash
@@ -72,8 +73,18 @@ export default defineNuxtConfig({
     },
     prerender: {
       crawlLinks: false,
-      routes: ['/'],
-      ignore: ['/hi'],
+      // EdgeOne treats a root 404.html as a custom HTTP error before SPA fallback.
+      ignore: ['/hi', '/404.html'],
+      // Static hosts can return the SPA shell with a 404 for paths without an entry.
+      routes: [
+        '/',
+        '/404',
+        '/about',
+        '/random',
+        '/settings',
+        '/user',
+        ...collections.map(({ id }) => `/dataset/${encodeURIComponent(id)}`),
+      ],
     },
   },
 
