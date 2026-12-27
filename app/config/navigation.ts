@@ -1,5 +1,5 @@
 // @unocss-include
-import type { CloudNavigation } from '~~/packages/cloud-navigation'
+import type { CloudNavigation } from '@yunlefun/ui/navigation'
 import { appName } from '../constants'
 
 export function chatNavigation(dark: boolean, preference = 'system') {

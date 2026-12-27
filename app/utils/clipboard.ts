@@ -1,4 +1,4 @@
-import { cloudHost } from '~~/packages/cloud-navigation'
+import { cloudHost } from '@yunlefun/ui/navigation'
 
 /** Only call after a user requests a text copy. Never forward images or auto-sync drafts. */
 export async function copyChatText(text: string) {

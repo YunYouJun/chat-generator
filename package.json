@@ -17,12 +17,14 @@
     "start": "node .output/server/index.mjs",
     "start:generate": "npx serve .output/public",
     "lint": "eslint .",
-    "test:navigation": "tsx --test packages/cloud-navigation/navigation.test.ts",
+    "test:navigation": "tsx --test test/navigation.test.ts",
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@yunlefun/ui": "0.5.0",
-    "konsta": "^5.0.7"
+    "@yunlefun/ui": "0.6.0",
+    "konsta": "^5.0.7",
+    "vue": "3.5.29",
+    "vue-router": "4.6.4"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^7.6.1",

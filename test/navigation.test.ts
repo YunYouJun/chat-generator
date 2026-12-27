@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 // eslint-disable-next-line test/no-import-node-test -- Use the built-in runner via the repo's existing tsx script.
 import { test } from 'node:test'
-import { chatNavigation } from '../../app/config/navigation'
-import { currentTab, dispatchNavigation, hostInsets, navigationPayload } from './index'
+import { currentTab, dispatchNavigation, navigationPayload } from '@yunlefun/ui/navigation'
+import { chatNavigation } from '../app/config/navigation'
 
 const chat = chatNavigation(false)
 
@@ -29,7 +29,15 @@ test('wire payload omits all application data, routes and web-only icons', () =>
   assert.equal(payload.version, 1)
   for (const item of [...payload.tabs, ...payload.menu])
     assert.deepEqual(Object.keys(item), ['id', 'title', 'icon'])
-  assert.equal(navigationPayload(chatNavigation(true), '/user')?.menu[1]?.title, '切换为浅色')
+  assert.deepEqual(payload.menu, [
+    { id: 'help', title: '使用说明', icon: 'questionmark.circle' },
+    { id: 'appearance', title: '切换为深色', icon: 'moon' },
+  ])
+  assert.deepEqual(navigationPayload(chatNavigation(true), '/user')?.menu[1], {
+    id: 'appearance',
+    title: '切换为浅色',
+    icon: 'sun.max',
+  })
 })
 
 test('only explicit preferences override the system appearance', () => {
@@ -44,6 +52,7 @@ test('tab events use local destinations and only known IDs in their own group', 
   for (const detail of [
     { kind: 'tab', id: 'edit', path: 'https://invalid.example' },
     { kind: 'menu', id: 'help' },
+    { kind: 'menu', id: 'appearance' },
     { kind: 'tab', id: 'help' },
     { kind: 'menu', id: 'edit' },
     { kind: 'menu', id: 'missing' },
@@ -53,33 +62,5 @@ test('tab events use local destinations and only known IDs in their own group', 
     dispatchNavigation(chat, detail, path => paths.push(path), id => actions.push(id))
   }
   assert.deepEqual(paths, ['/user'])
-  assert.deepEqual(actions, ['help'])
-})
-
-test('a second app can reuse the adapter with no Chat paths or menu', () => {
-  const config = {
-    title: '笔记',
-    tabs: [
-      { id: 'notes', title: '笔记', icon: 'note', webIcon: 'note', path: '/notes', sections: ['/notes'] },
-      { id: 'search', title: '搜索', icon: 'magnifyingglass', webIcon: 'search', path: '/search' },
-    ],
-    menu: [],
-  }
-  assert.equal(navigationPayload(config, '/notes/1')?.selectedTab, 'notes')
-  const result: string[] = []
-  dispatchNavigation(config, { kind: 'tab', id: 'search' }, path => result.push(path), () => assert.fail())
-  assert.deepEqual(result, ['/search'])
-})
-
-test('the viewport reserves only uncovered edges and clears floating controls', () => {
-  const env = {
-    platform: 'ios',
-    titleBarVisible: true,
-    safeAreaInsets: { top: 47, bottom: 34, left: 20, right: 0 },
-    capsuleRect: { y: 50, height: 44 },
-  }
-  assert.deepEqual(hostInsets(env, true), { top: 0, bottom: 0, left: 20, right: 0 })
-  assert.equal(hostInsets(env, false).bottom, 34)
-  assert.equal(hostInsets({ ...env, titleBarVisible: false }, false).top, 100)
-  assert.equal(hostInsets({ ...env, titleBarVisible: false, capsuleVisible: false }, false).top, 47)
+  assert.deepEqual(actions, ['help', 'appearance'])
 })

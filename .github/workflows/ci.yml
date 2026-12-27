@@ -41,3 +41,6 @@ jobs:
 
       - name: Typecheck
         run: pnpm run typecheck
+
+      - name: Verify cloud navigation
+        run: pnpm run test:navigation

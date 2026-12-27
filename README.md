@@ -15,7 +15,9 @@
 
 ## 云乐坊 Web 与原生导航
 
-[Chat 配置](./app/config/navigation.ts) 定义合集、编辑、随机、设置，以及帮助和外观操作。[可复用组件和接入示例](./packages/cloud-navigation/README.md) 支持浏览器直接渲染及云乐坊 iOS 原生接管。运行 `pnpm test:navigation` 验证页面归属、配置转换、事件分发与安全区。
+[Chat 配置](./app/config/navigation.ts) 定义合集、编辑、随机、设置，以及帮助和外观操作。浏览器与云乐坊 iOS 共用这份配置。支持原生导航的宿主确认接管后，网页收起对应控件。普通浏览器和旧版宿主继续显示网页导航。
+
+[导航组件与接入示例](https://github.com/YunLeFun/design/blob/main/packages/ui/README.md) 由 `@yunlefun/ui` 提供。Chat 从 `@yunlefun/ui/navigation/vue` 引入 `CloudNavigationBar`，在 Nuxt 中按顺序加载 `@yunlefun/ui/css` 和 `@yunlefun/ui/navigation.css`。运行 `pnpm test:navigation` 验证页面归属、原生菜单、外观偏好与事件分发。
 
 ## 页面直达检查
 

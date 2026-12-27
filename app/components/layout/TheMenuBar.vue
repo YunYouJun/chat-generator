@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CloudNavigationBar from '~~/packages/cloud-navigation/CloudNavigationBar.vue'
+import { CloudNavigationBar } from '@yunlefun/ui/navigation/vue'
 import { chatNavigation } from '~/config/navigation'
 
 const color = useColorMode()
