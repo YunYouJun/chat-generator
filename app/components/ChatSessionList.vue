@@ -1,52 +1,53 @@
 <script setup lang="ts">
-import type { ChatDataSet } from '~~/packages/chat-ui'
+import type { ChatSession } from '~~/packages/chat-ui'
 
-withDefaults(defineProps<{
-  sessions?: ChatDataSet['sessions']
-}>(), {
-  sessions: () => [],
-})
-
-const uStore = useUserStore()
+defineProps<{ sessions: ChatSession[] }>()
+const user = useUserStore()
 </script>
 
 <template>
-  <div class="masonry columns-1">
-    <div
-      v-for="(session, i) in sessions"
-      :key="i"
-      class="masonry-item mx-auto mb-4 w-375px break-inside-avoid"
-    >
-      <div class="p-2 text-sm op-60">
+  <div class="sessions">
+    <article v-for="(session, i) in sessions" :key="session.id ?? i" class="cg-panel">
+      <h2 v-if="session.title">
         {{ session.title }}
-      </div>
-      <ChatSessionUI
-        :session="session"
-        :show-action="true"
-        :q-avatar="uStore.she.avatar"
-        :a-avatar="uStore.me.avatar"
-      />
-    </div>
+      </h2>
+      <ChatSessionUI :session="session" show-action :q-avatar="user.she.avatar" :a-avatar="user.me.avatar" />
+    </article>
   </div>
 </template>
 
-<style lang="scss">
-@media screen and (min-width: 800px) {
-  .masonry {
-    column-count: 2;
-    column-gap: 1rem;
+<style scoped>
+.sessions {
+  columns: 3;
+  column-gap: var(--cg-gap);
+}
+article {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 12px;
+  break-inside: avoid;
+  margin-bottom: var(--cg-gap);
+  --avatar-size: 32px;
+  --bubble-size: 14px;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 650;
+  padding: 4px 3px 0;
+  overflow-wrap: anywhere;
+}
+article :deep(.chat-session-ui) {
+  padding: 14px;
+}
+@media (max-width: 1040px) {
+  .sessions {
+    columns: 2;
   }
 }
-
-@media screen and (min-width: 1200px) {
-  .masonry {
-    column-count: 3;
-  }
-}
-
-@media screen and (min-width: 1600px) {
-  .masonry {
-    column-count: 4;
+@media (max-width: 700px) {
+  .sessions {
+    columns: 1;
   }
 }
 </style>

@@ -45,7 +45,7 @@ function getSender(message: ChatMessageItem): ChatMember | undefined {
   return message.sender
 }
 
-const sessionRef = ref<HTMLElement | null>(null)
+const sessionRef = useTemplateRef<HTMLElement>('sessionRef')
 const parsedQAMessages = computed(() => {
   if (typeof props.session.messages === 'string') {
     return parseQAMessage(props.session.messages)
@@ -53,7 +53,10 @@ const parsedQAMessages = computed(() => {
   return props.session.messages
 })
 
-const toPngOptions: Options = {}
+// Match the chat background even at the rounded corners of the exported image.
+function imageOptions(el: HTMLElement): Options {
+  return { backgroundColor: getComputedStyle(el).backgroundColor, skipFonts: true }
+}
 
 const toast = useIosToast()
 /**
@@ -64,7 +67,7 @@ function copyImage() {
   if (!el) {
     return
   }
-  toPng(el, toPngOptions)
+  toPng(el, imageOptions(el))
     .then((dataUrl: string) => {
       return copyImageToClipboard(dataUrl)
     })
@@ -147,7 +150,7 @@ function download() {
   if (!el) {
     return
   }
-  toPng(el, toPngOptions)
+  toPng(el, imageOptions(el))
     .then((dataUrl: string) => {
       const a = document.createElement('a')
       a.href = dataUrl
@@ -184,15 +187,12 @@ function custom() {
 </script>
 
 <template>
-  <div
-    ref="sessionRef"
-    class="chat-session-ui w-full flex flex-col gap-4 bg-$c-bg-chat p-6"
-  >
-    <template v-for="(message, i) in parsedQAMessages" :key="i">
-      <div
-        v-if="typeof message.sender !== 'string' && message.sender?.type === 'system'"
-        class="text-xs text-#777"
-      >
+  <div ref="sessionRef" class="chat-session-ui">
+    <div v-if="!parsedQAMessages.length" class="empty">
+      <i class="i-ri-chat-3-line" />在对话内容中输入消息
+    </div>
+    <template v-for="(message, i) in parsedQAMessages" :key="message.id ?? i">
+      <div v-if="getSender(message)?.type === 'system'" class="stamp">
         {{ message.content }}
       </div>
       <QqChatBubble
@@ -203,19 +203,86 @@ function custom() {
       />
     </template>
   </div>
-
-  <div v-if="showAction" class="mt-1 w-full flex gap-1 rounded">
-    <CGButton v-if="actions.includes('copyImage')" class="flex-1" @click="copyImage">
-      <div i-ri:image-line />
+  <div v-if="showAction" class="chat-actions" :class="{ compact: actions.includes('custom') }">
+    <CGButton v-if="actions.includes('copyImage')" title="复制图片" aria-label="复制图片" :disabled="!parsedQAMessages.length" @click="copyImage">
+      <i class="i-ri-image-line" /><span>复制图片</span>
     </CGButton>
-    <CGButton v-if="actions.includes('copyText')" class="flex-1" @click="copyText">
-      <div i-ri:file-copy-2-line />
+    <CGButton v-if="actions.includes('copyText')" title="复制文本" aria-label="复制文本" :disabled="!parsedQAMessages.length" @click="copyText">
+      <i class="i-ri-file-text-line" /><span>复制文本</span>
     </CGButton>
-    <CGButton v-if="actions.includes('download')" class="flex-1" @click="download">
-      <div i-ri:download-2-line />
+    <CGButton v-if="actions.includes('download')" title="下载图片" aria-label="下载图片" :disabled="!parsedQAMessages.length" :class="{ primary: !actions.includes('custom') }" @click="download">
+      <i class="i-ri-download-2-line" /><span>下载图片</span>
     </CGButton>
-    <CGButton v-if="actions.includes('custom')" class="flex-1" @click="custom">
-      <div i-ri:settings-line />
+    <CGButton v-if="actions.includes('custom')" class="primary" @click="custom">
+      <i class="i-ri-pencil-line" />编辑
     </CGButton>
   </div>
 </template>
+
+<style scoped>
+.chat-session-ui {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: var(--c-bg-chat);
+  padding: 20px;
+  border-radius: 13px;
+  min-width: 0;
+}
+.stamp {
+  color: var(--ios-secondary-label);
+  font-size: 13px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.empty {
+  margin: auto;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  color: var(--ios-secondary-label);
+  font-size: 14px;
+}
+.empty i {
+  font-size: 32px;
+}
+.chat-actions {
+  display: flex;
+  gap: 10px;
+}
+.chat-actions button {
+  flex: 1;
+  padding-inline: 6px;
+  min-width: 0;
+}
+.compact {
+  gap: 6px;
+}
+.compact button {
+  min-height: 39px;
+}
+.compact button:last-child {
+  flex: 1.7;
+}
+.compact span {
+  display: none;
+}
+@media (max-width: 460px) {
+  .chat-actions {
+    gap: 6px;
+  }
+  .chat-actions button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .chat-session-ui {
+    padding: 14px;
+  }
+}
+@media (max-width: 365px) {
+  .chat-actions:not(.compact) i {
+    display: none;
+  }
+}
+</style>

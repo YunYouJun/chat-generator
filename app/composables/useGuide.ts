@@ -13,17 +13,10 @@ export function useGuide() {
     hasSeenGuide.value = true
   }
 
-  function checkFirstVisit() {
-    if (!hasSeenGuide.value) {
-      showGuide.value = true
-    }
-  }
-
   return {
     hasSeenGuide,
     showGuide,
     openGuide,
     closeGuide,
-    checkFirstVisit,
   }
 }

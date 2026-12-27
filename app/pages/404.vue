@@ -1,23 +1,42 @@
-<script setup lang="ts">
-const router = useRouter()
-</script>
-
 <template>
-  <main class="flex flex-col items-center justify-center px-4 py-16 text-center">
-    <div class="mb-6 text-5xl text-$ios-secondary-label">
-      <div i-ri-chat-2-line />
+  <div class="cg-page missing-page">
+    <div class="cg-panel">
+      <i class="i-ri-chat-off-line" aria-hidden="true" />
+      <h1>404</h1>
+      <p>没有找到这页聊天记录</p>
+      <RouterLink to="/" class="cg-btn primary">
+        <i class="i-ri-arrow-left-line" aria-hidden="true" />
+        返回合集
+      </RouterLink>
     </div>
-    <h3 class="my-2 text-6xl text-$ios-label font-thin tracking-tight">
-      404
-    </h3>
-    <p class="mb-8 text-$ios-secondary-label">
-      还没有找到新的聊天记录
-    </p>
-    <button
-      class="btn"
-      @click="router.push('/')"
-    >
-      返回主页
-    </button>
-  </main>
+  </div>
 </template>
+
+<style scoped>
+.missing-page {
+  display: grid;
+  place-items: center;
+  min-height: 62dvh;
+  text-align: center;
+}
+.missing-page .cg-panel {
+  width: min(100%, 440px);
+  padding: 40px 20px;
+}
+.missing-page .i-ri-chat-off-line {
+  display: block;
+  margin: 0 auto;
+  color: var(--ios-blue);
+  font-size: 42px;
+}
+.missing-page h1 {
+  margin-top: 12px;
+  font-size: 44px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.missing-page p {
+  margin: 8px 0 24px;
+  color: var(--ios-secondary-label);
+}
+</style>

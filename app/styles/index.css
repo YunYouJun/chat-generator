@@ -1,131 +1,192 @@
-/* iOS-style transitions */
-.v-enter-active,
-.v-leave-active {
-  transition: opacity 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-.v-enter-from,
-.v-leave-to {
-  opacity: 0;
-}
-
-/* iOS Page transition */
-.page-enter-active,
-.page-leave-active {
-  transition: all 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-.page-enter-from {
-  opacity: 0;
-  transform: translateX(20px);
-}
-.page-leave-to {
-  opacity: 0;
-  transform: translateX(-20px);
-}
-
-/* iOS Frosted Glass */
-.ios-glass {
-  background: var(--ios-glass-bg);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-}
-
-.ios-glass-thin {
-  background: var(--ios-glass-bg);
-  backdrop-filter: saturate(150%) blur(10px);
-  -webkit-backdrop-filter: saturate(150%) blur(10px);
-}
-
-/* iOS Card */
-.ios-card {
-  background: var(--ios-card-bg);
-  border-radius: var(--ios-radius-md);
-  box-shadow: 0 0 0 0.5px var(--ios-separator);
-}
-
-/* iOS Grouped Section */
-.ios-grouped {
-  background: var(--ios-card-bg);
-  border-radius: var(--ios-radius-md);
+html,
+body,
+#__nuxt {
+  height: 100dvh;
+  margin: 0;
   overflow: hidden;
+  background: var(--cg-c-bg);
+  color: var(--ios-label);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-.ios-grouped-item {
-  padding: 11px 16px;
-  position: relative;
-}
-
-.ios-grouped-item + .ios-grouped-item::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 16px;
-  right: 0;
-  height: 0.5px;
-  background: var(--ios-separator);
-}
-
-/* iOS Button styles */
-.ios-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 20px;
-  border-radius: var(--ios-radius-md);
-  font-weight: 600;
-  font-size: 17px;
-  letter-spacing: -0.02em;
-  transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-}
-
-.ios-btn:active {
-  transform: scale(0.97);
-  opacity: 0.7;
-}
-
-.ios-btn-primary {
-  background: var(--ios-blue);
-  color: #fff;
-}
-
-.ios-btn-secondary {
-  background: rgba(0, 122, 255, 0.12);
-  color: var(--ios-blue);
-}
-
-/* iOS Touch feedback */
-.ios-pressable {
-  transition:
-    transform 0.2s cubic-bezier(0.25, 0.1, 0.25, 1),
-    opacity 0.2s;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.ios-pressable:active {
-  transform: scale(0.97);
-  opacity: 0.7;
-}
-
-/* Smooth scrolling */
-* {
-  -webkit-overflow-scrolling: touch;
-}
-
-/* iOS-style hidden scrollbar (keep scroll functional) */
-.flex-1.overflow-auto,
-[data-scrollable] {
-  scrollbar-width: none;
-}
-.flex-1.overflow-auto::-webkit-scrollbar,
-[data-scrollable]::-webkit-scrollbar {
-  display: none;
-}
-
-/* Prevent text selection on interactive elements */
 button,
 a,
 [role='button'] {
   -webkit-tap-highlight-color: transparent;
+}
+button:enabled,
+[role='button'] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ios-blue);
+  outline-offset: 3px;
+}
+
+.cg-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--cg-c-bg);
+  color: var(--ios-label);
+  font-size: 15px;
+}
+
+.cg-viewport {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  padding-bottom: var(--sab);
+}
+
+.cg-page {
+  width: min(calc(100% - 2 * var(--cg-gutter)), var(--cg-width));
+  margin-inline: auto;
+  padding-block: 32px;
+}
+
+.cg-heading,
+.cg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cg-heading {
+  margin-bottom: 20px;
+}
+.cg-heading h1 {
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.cg-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+  font-weight: 680;
+  line-height: 1.4;
+}
+.cg-title > i {
+  font-size: 21px;
+}
+.cg-panel {
+  background: var(--ios-card-bg);
+  border: 1px solid var(--cg-line);
+  border-radius: var(--ios-radius-lg);
+  box-shadow: 0 2px 5px rgb(31 56 99 / 3%);
+  min-width: 0;
+}
+
+.cg-btn,
+.cg-text-btn,
+.cg-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 550;
+  white-space: nowrap;
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    border-color 0.16s,
+    transform 0.16s;
+}
+.cg-btn {
+  min-height: 44px;
+  border: 1px solid var(--cg-border);
+  border-radius: 10px;
+  padding: 0 16px;
+  background: var(--ios-card-bg);
+}
+.cg-text-btn {
+  color: var(--ios-blue);
+  min-height: 36px;
+}
+.cg-btn > i,
+.cg-text-btn > i {
+  font-size: 18px;
+  flex: none;
+}
+.cg-icon-btn {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+}
+.cg-btn.primary {
+  background: var(--cg-primary);
+  border-color: transparent;
+  color: white;
+}
+.cg-btn:disabled,
+.cg-text-btn:disabled {
+  opacity: 0.5;
+}
+@media (hover: hover) {
+  .cg-btn:not(.primary):not(:disabled):hover,
+  .cg-icon-btn:hover {
+    background: var(--cg-accent-soft);
+    color: var(--ios-blue);
+    border-color: var(--ios-blue);
+  }
+  .cg-btn.primary:not(:disabled):hover {
+    background: #154ddc;
+  }
+  .cg-text-btn:not(:disabled):hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+.ios-pressable:active,
+.cg-btn:active,
+.cg-icon-btn:active {
+  transform: scale(0.97);
+}
+@media (max-width: 760px) {
+  .cg-page {
+    padding-block: 20px;
+  }
+  .cg-heading {
+    margin-bottom: 14px;
+  }
+  .cg-heading h1 {
+    font-size: 23px;
+  }
+  .cg-title {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .cg-title > i {
+    font-size: 19px;
+  }
+  .cg-viewport {
+    padding-bottom: calc(var(--sab) + 60px);
+  }
+  .cg-btn {
+    padding-inline: 10px;
+  }
+  .cg-text-btn {
+    font-size: 13px;
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

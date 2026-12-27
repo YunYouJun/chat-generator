@@ -1,24 +1,34 @@
 <template>
-  <div class="px-4 py-4">
+  <footer class="footer">
     <CurrentVersion />
-    <div class="w-full flex items-center justify-center gap-2 text-xs text-$ios-secondary-label">
-      <a
-        class="flex items-center justify-center gap-1 transition active:opacity-60"
-        href="https://github.com/YunYouJun"
-        target="_blank"
-      >
-        <div i-ri:github-fill />
-        <span>Code</span>
-      </a>
-      <span class="op-40">by</span>
-      <a
-        class="flex items-center justify-center gap-1 transition active:opacity-60"
-        href="https://space.bilibili.com/1579790"
-        target="_blank"
-      >
-        <div i-ri:bilibili-line class="text-pink-400" />
-        <span>云游君</span>
-      </a>
+    <div class="links">
+      <a href="https://github.com/YunYouJun/chat-generator" target="_blank" rel="noopener"><i class="i-ri-github-fill" /> GitHub</a>
+      <a href="https://space.bilibili.com/1579790" target="_blank" rel="noopener"><i class="i-ri-bilibili-line" /> 云游君</a>
     </div>
-  </div>
+  </footer>
 </template>
+
+<style scoped>
+.footer {
+  color: var(--ios-tertiary-label);
+  padding: 16px 0 24px;
+  font-size: 12px;
+}
+.links,
+.links a {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  align-items: center;
+}
+.links {
+  gap: 18px;
+  margin-top: 6px;
+}
+.links a:hover {
+  color: var(--ios-blue);
+}
+.links i {
+  font-size: 15px;
+}
+</style>
