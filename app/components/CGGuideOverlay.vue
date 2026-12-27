@@ -1,170 +1,176 @@
 <script setup lang="ts">
 const { showGuide, closeGuide } = useGuide()
-
-const currentStep = ref(0)
+const dialog = useTemplateRef<HTMLDialogElement>('dialog')
+const current = shallowRef(0)
 
 const steps = [
   {
-    icon: 'i-ri-chat-1-line',
-    iconBg: 'bg-$ios-blue',
+    icon: 'i-ri-chat-3-line',
     title: '浏览聊天合集',
-    desc: '首页展示各类聊天记录合集，点击卡片即可查看完整对话内容。',
+    description: '在「合集」里选择一个主题，打开喜欢的对话。点「编辑」就能把这段对话带到编辑页，继续改写。',
   },
   {
     icon: 'i-ri-edit-line',
-    iconBg: 'bg-$ios-green',
-    title: '自定义编辑',
-    desc: '在编辑页面，你可以设置双方头像（支持 QQ 头像获取），并输入自定义对话文本，实时预览聊天效果。',
+    title: '设置双方头像',
+    description: '点头像上传本地图片，或输入 QQ 号获取头像。中间的双箭头可以交换双方头像。「分享头像」只分享 QQ 号，不包含本地图片和聊天内容。',
   },
   {
-    icon: 'i-ri-file-text-line',
-    iconBg: 'bg-$ios-orange',
-    title: '对话格式说明',
-    desc: '使用简单的文本格式编写对话：\nA: 表示对方说的话\nQ: 表示我说的话\nT: 表示时间分割线\n末尾加 ! 表示已读（如 A!:）',
+    icon: 'i-ri-message-2-line',
+    title: '编写对话',
+    description: '每行写一条消息。英文冒号后留一个空格，预览会跟着输入更新。',
+    examples: [
+      ['Q: 你好', '对方 · 左侧'],
+      ['A: 早上好', '我 · 右侧'],
+      ['T: 08:30', '时间'],
+      ['A!: 等等', '发送失败'],
+    ],
   },
   {
-    icon: 'i-ri-download-2-line',
-    iconBg: 'bg-purple-500',
-    title: '导出与分享',
-    desc: '每段对话都支持复制图片、复制文本、下载截图等操作，方便你保存和分享。',
+    icon: 'i-ri-image-line',
+    title: '复制与下载',
+    description: '点气泡复制单条消息。要保存整段对话，可以复制文本、复制图片，或下载 PNG 图片。',
   },
   {
     icon: 'i-ri-send-plane-line',
-    iconBg: 'bg-pink-500',
-    title: '投稿你的聊天',
-    desc: '觉得有趣的聊天记录？欢迎通过投稿表格提交，你的内容可能会被收录到合集中！',
+    title: '分享有趣的对话',
+    description: '从「设置」进入「提交聊天记录」，把你的故事写进投稿表格。发布前请先删去姓名、联系方式等个人信息。',
   },
 ]
 
-const currentStepData = computed(() => steps[currentStep.value]!)
+const step = computed(() => steps[current.value]!)
+const isLast = computed(() => current.value === steps.length - 1)
 
-function next() {
-  if (currentStep.value < steps.length - 1) {
-    currentStep.value++
+watch(showGuide, (open) => {
+  if (open) {
+    current.value = 0
+    dialog.value?.showModal()
   }
   else {
-    close()
+    dialog.value?.close()
   }
-}
-
-function close() {
-  currentStep.value = 0
-  closeGuide()
-}
-
-watch(showGuide, (v) => {
-  if (v)
-    currentStep.value = 0
 })
 </script>
 
 <template>
-  <Teleport to="body">
-    <Transition name="guide-fade">
-      <div
-        v-if="showGuide"
-        class="fixed inset-0 z-999 flex items-end justify-center sm:items-center"
-        @click.self="close"
-      >
-        <!-- Backdrop -->
-        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" @click="close" />
-
-        <!-- Sheet -->
-        <Transition name="guide-slide" appear>
-          <div
-            class="relative mx-auto max-w-sm w-full overflow-hidden rounded-t-2xl bg-$ios-card-bg shadow-2xl sm:rounded-2xl"
-          >
-            <!-- Close button -->
-            <button
-              class="absolute right-3 top-3 z-10 size-8 flex items-center justify-center rounded-full bg-$ios-grouped-bg text-$ios-secondary-label active:opacity-60"
-              @click="close"
-            >
-              <div class="i-ri-close-line text-lg" />
-            </button>
-
-            <!-- Step content -->
-            <div class="px-8 pb-6 pt-10">
-              <!-- Icon -->
-              <div class="mb-5 flex justify-center">
-                <div
-                  class="size-16 flex items-center justify-center rounded-2xl text-white shadow-lg"
-                  :class="currentStepData.iconBg"
-                >
-                  <div class="text-3xl" :class="currentStepData.icon" />
-                </div>
-              </div>
-
-              <!-- Title -->
-              <h3 class="mb-3 text-center text-xl text-$ios-label font-bold tracking-tight">
-                {{ currentStepData.title }}
-              </h3>
-
-              <!-- Description -->
-              <p class="min-h-20 whitespace-pre-line text-center text-sm text-$ios-secondary-label leading-relaxed">
-                {{ currentStepData.desc }}
-              </p>
-
-              <!-- Dots -->
-              <div class="mb-5 mt-6 flex justify-center gap-1.5">
-                <button
-                  v-for="(_, i) in steps"
-                  :key="i"
-                  class="size-2 rounded-full transition-all duration-300"
-                  :class="i === currentStep ? 'w-5 bg-$ios-blue' : 'bg-$ios-separator'"
-                  @click="currentStep = i"
-                />
-              </div>
-
-              <!-- Actions -->
-              <div class="flex flex-col gap-2">
-                <button
-                  class="w-full rounded-xl bg-$ios-blue px-4 py-3 text-center text-sm text-white font-semibold shadow-sm transition active:(scale-97 opacity-80)"
-                  @click="next"
-                >
-                  {{ currentStep < steps.length - 1 ? '下一步' : '开始使用' }}
-                </button>
-                <button
-                  v-if="currentStep < steps.length - 1"
-                  class="w-full rounded-xl px-4 py-2 text-center text-sm text-$ios-secondary-label transition active:opacity-60"
-                  @click="close"
-                >
-                  跳过
-                </button>
-              </div>
-            </div>
-          </div>
-        </Transition>
+  <dialog
+    ref="dialog"
+    class="cg-panel guide"
+    aria-label="使用说明"
+    @cancel.prevent="closeGuide"
+    @click.self="closeGuide"
+    @keydown.left.prevent="current = Math.max(0, current - 1)"
+    @keydown.right.prevent="current = Math.min(steps.length - 1, current + 1)"
+  >
+    <div class="guide-body">
+      <div class="guide-heading">
+        <span>使用说明 · {{ current + 1 }} / {{ steps.length }}</span>
+        <button type="button" class="guide-close" aria-label="关闭使用说明" @click="closeGuide">
+          <span class="i-ri-close-line" aria-hidden="true" />
+        </button>
       </div>
-    </Transition>
-  </Teleport>
+
+      <div class="guide-content" aria-live="polite" aria-atomic="true">
+        <span class="guide-icon" aria-hidden="true"><span :class="step.icon" /></span>
+        <h2>{{ step.title }}</h2>
+        <p>{{ step.description }}</p>
+        <div v-if="step.examples" class="examples">
+          <div v-for="[sample, label] in step.examples" :key="sample">
+            <code>{{ sample }}</code>
+            <span>{{ label }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-actions">
+        <button v-if="current" type="button" class="cg-btn" @click="current--">
+          上一步
+        </button>
+        <button v-else type="button" class="cg-btn" @click="closeGuide">
+          跳过
+        </button>
+        <button type="button" class="cg-btn primary" autofocus @click="isLast ? closeGuide() : current++">
+          {{ isLast ? '开始使用' : '下一步' }}
+        </button>
+      </div>
+    </div>
+  </dialog>
 </template>
 
 <style scoped>
-.guide-fade-enter-active,
-.guide-fade-leave-active {
-  transition: opacity 0.3s ease;
+.guide {
+  width: min(430px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  color: var(--ios-label);
+  text-align: left;
+  overscroll-behavior: contain;
 }
-.guide-fade-enter-from,
-.guide-fade-leave-to {
-  opacity: 0;
+.guide::backdrop {
+  background: rgb(9 23 51 / 38%);
+  backdrop-filter: blur(5px);
 }
-
-.guide-slide-enter-active {
-  transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.3s ease;
+.guide-body {
+  padding: 14px clamp(20px, 5vw, 28px) 24px;
 }
-.guide-slide-leave-active {
-  transition:
-    transform 0.25s ease-in,
-    opacity 0.2s ease;
+.guide-heading,
+.examples > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ios-secondary-label);
+  font-size: 14px;
 }
-.guide-slide-enter-from {
-  transform: translateY(40px);
-  opacity: 0;
+.guide-close,
+.guide-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cg-accent-soft);
+  color: var(--ios-blue);
 }
-.guide-slide-leave-to {
-  transform: translateY(20px);
-  opacity: 0;
+.guide-close {
+  margin-right: -8px;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  color: inherit;
+  background: transparent;
+}
+.guide-close:hover {
+  color: var(--ios-label);
+  background: var(--cg-soft);
+}
+.guide-content {
+  margin: 10px 0 24px;
+}
+.guide-icon {
+  width: 54px;
+  height: 54px;
+  font-size: 27px;
+}
+.guide-content h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 16px 0 8px;
+}
+.guide-content p {
+  line-height: 1.75;
+  font-size: 15px;
+}
+.examples {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--cg-soft);
+  border-radius: 12px;
+  line-height: 2;
+}
+.examples code {
+  color: var(--ios-label);
+}
+.guide-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
 </style>

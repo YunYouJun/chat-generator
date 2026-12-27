@@ -1,95 +1,133 @@
 <script setup lang="ts">
-const { data: home } = await useAsyncData(() => queryCollection('content').path('/about').first())
+const { data: about, refresh, status } = await useAsyncData('about', () => queryCollection('content').path('/about').first())
 
 useSeoMeta({
-  title: home.value?.title,
-  description: home.value?.description,
+  title: () => about.value?.title || '关于项目',
+  description: () => about.value?.description,
 })
 
-const body = computed(() => home.value?.body)
+const body = computed(() => about.value?.body)
 const { tocItems, activeId, scrollTo } = useContentToc(body)
-
-const tocExpanded = ref(true)
-
-function handleScrollTo(id: string) {
-  scrollTo(id)
-  tocExpanded.value = false
-}
+const expanded = shallowRef(true)
 </script>
 
 <template>
-  <div class="mx-4 py-4">
-    <!-- TOC -->
-    <div v-if="tocItems.length" class="m-auto mb-3 max-w-2xl">
-      <button
-        class="w-full flex ios-pressable items-center justify-between rounded-$ios-radius-md bg-$ios-card-bg px-4 py-3 shadow-sm"
-        @click="tocExpanded = !tocExpanded"
-      >
-        <div class="flex items-center gap-2">
-          <div class="i-ri-list-unordered text-base text-$ios-blue" />
-          <span class="text-15px text-$ios-label font-medium">目录</span>
-          <span class="text-12px text-$ios-secondary-label">{{ tocItems.length }} 个章节</span>
-        </div>
-        <div
-          class="i-ri-arrow-down-s-line text-lg text-$ios-secondary-label transition-transform duration-250"
-          :class="{ 'rotate-180': tocExpanded }"
-        />
-      </button>
-
-      <Transition name="toc">
-        <div v-show="tocExpanded" class="mt-1 overflow-hidden rounded-$ios-radius-md bg-$ios-card-bg shadow-sm">
+  <div class="cg-page">
+    <div class="about-layout">
+      <nav v-if="tocItems.length" class="cg-panel article-toc" aria-label="文章目录">
+        <button
+          class="contents-heading" type="button"
+          :aria-expanded="expanded" aria-controls="contents-links"
+          @click="expanded = !expanded"
+        >
+          <i class="i-ri-list-unordered" aria-hidden="true" />
+          目录
+          <i class="i-ri-arrow-down-s-line" aria-hidden="true" />
+        </button>
+        <div v-show="expanded" id="contents-links" class="contents-links">
           <button
-            v-for="(item, index) in tocItems"
+            v-for="item in tocItems"
             :key="item.id"
-            class="group w-full flex ios-pressable items-center text-left"
-            :class="[item.depth === 3 ? 'pl-10' : 'pl-4']"
-            @click="handleScrollTo(item.id)"
+            type="button"
+            :aria-current="activeId === item.id ? 'location' : undefined"
+            @click="scrollTo(item.id)"
           >
-            <div
-              class="flex flex-1 items-center gap-2 py-2.5 pr-4"
-              :class="{ 'border-b-0.5 border-$ios-separator': index < tocItems.length - 1 }"
-            >
-              <div
-                class="size-1.5 shrink-0 rounded-full"
-                :class="activeId === item.id ? 'bg-$ios-blue' : 'bg-$ios-separator'"
-              />
-              <span
-                class="text-15px transition-colors duration-200"
-                :class="activeId === item.id ? 'font-medium text-$ios-blue' : 'text-$ios-label'"
-              >
-                {{ item.text }}
-              </span>
-            </div>
+            {{ item.text }}
           </button>
         </div>
-      </Transition>
-    </div>
+      </nav>
 
-    <!-- Content -->
-    <ContentRenderer
-      v-if="home"
-      class="ios-markdown m-auto max-w-2xl rounded-$ios-radius-md bg-$ios-card-bg px-5 py-5 text-left shadow-sm prose md:px-8"
-      :value="home"
-    />
-    <div v-else class="flex flex-col items-center justify-center py-20 text-center text-$ios-secondary-label">
-      <div class="i-ri-file-text-line mb-3 text-4xl opacity-40" />
-      <span class="text-15px">About not found</span>
+      <article class="cg-panel article">
+        <ContentRenderer v-if="about" class="ios-markdown" :value="about" />
+        <div v-else class="empty" role="status">
+          <h1>关于项目</h1>
+          <p v-if="status === 'pending'">
+            正在加载文章…
+          </p>
+          <template v-else>
+            <p>暂时无法加载文章。</p>
+            <button type="button" class="cg-btn" @click="refresh()">
+              重新加载
+            </button>
+          </template>
+        </div>
+      </article>
     </div>
   </div>
 </template>
 
 <style scoped>
-.toc-enter-active,
-.toc-leave-active {
-  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-  max-height: 300px;
-  opacity: 1;
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(176px, 1fr) minmax(0, 3.5fr);
+  align-items: start;
+  gap: var(--cg-gap);
+  text-align: left;
 }
-
-.toc-enter-from,
-.toc-leave-to {
-  max-height: 0;
-  opacity: 0;
-  margin-top: 0;
+.article-toc {
+  position: sticky;
+  top: 24px;
+  padding: 12px;
+}
+.contents-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.contents-heading i {
+  font-size: 20px;
+}
+.contents-heading i:last-child {
+  margin-left: auto;
+  color: var(--ios-secondary-label);
+}
+.contents-heading[aria-expanded='true'] i:last-child {
+  transform: rotate(180deg);
+}
+.contents-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+.contents-links button {
+  padding: 10px 12px;
+  text-align: left;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.contents-links button:hover {
+  background: var(--cg-soft);
+}
+.contents-links [aria-current] {
+  color: var(--ios-blue);
+  background: var(--cg-accent-soft);
+}
+.article {
+  grid-column: -2 / -1;
+  padding: clamp(18px, 3.6vw, 40px);
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+@media (max-width: 760px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .article-toc {
+    position: static;
+    padding: 8px 12px;
+  }
+  .contents-links {
+    flex-flow: row wrap;
+    margin-top: 0;
+  }
 }
 </style>

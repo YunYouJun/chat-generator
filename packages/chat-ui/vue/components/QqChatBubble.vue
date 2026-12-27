@@ -49,77 +49,95 @@ const injectedAvatar = computed(() => {
 })
 
 const iAvatar = computed(() => {
-  return injectedAvatar.value || senderAvatar.value
+  return injectedAvatar.value || senderAvatar.value || (isUser.value ? '/avatars/puppy.webp' : '/avatars/kitten.webp')
 })
 </script>
 
 <template>
-  <div
-    class="flex-reverse flex gap-2"
-    :class="{
-      'justify-start flex-row-reverse': isUser,
-    }"
-  >
-    <div
-      class="size-9 rounded-full"
-      :class="{
-        'bg-blue': isUser,
-        'bg-pink': !isUser,
-      }"
-    >
-      <Transition mode="out-in">
-        <img
-          v-if="iAvatar"
-          :src="iAvatar"
-          :alt="sender?.nickname || '头像'"
-          class="size-9 rounded-full object-cover object-center"
-        >
-      </Transition>
-    </div>
-
-    <div
-      class="flex flex-1 flex-col items-start gap-1"
-      :class="{
-        'items-end': isUser,
-      }"
-    >
-      <div v-if="sender?.nickname" class="qq-chat-nickname text-xs text-#808080">
-        {{ sender?.nickname }}
+  <div class="message" :class="{ mine: isUser }">
+    <img :src="iAvatar" :alt="sender?.nickname || (isUser ? '我' : '对方')" class="avatar">
+    <div class="body">
+      <div v-if="sender?.nickname" class="qq-chat-nickname">
+        {{ sender.nickname }}
       </div>
-      <div
-        class="flex items-center gap-2"
-        :class="{
-          'flex-row-reverse': !isUser,
-        }"
-      >
-        <div
-          v-if="message.banned"
-          class="i-ri-error-warning-fill text-base text-#f74c30"
-        />
+      <div class="line">
         <button
-          type="button"
-          :disabled="!message.content"
+          type="button" class="qq-chat-bubble" :disabled="!message.content"
           :aria-label="message.content ? `复制消息：${message.content}` : undefined"
-          class="qq-chat-bubble flex-1 select-text rounded-lg p-2 transition enabled:cursor-pointer enabled:active:op-70"
-          text="sm left"
-          dark="bg-#262626 text-white"
-          :class="{
-            'bg-#4397f7 text-white': isUser,
-            'bg-white text-black': !isUser,
-          }"
           @click="onBubbleClick"
         >
-          <span v-if="message.content">
-            {{ message.content }}
-          </span>
-          <span v-else>
-            &nbsp;
-          </span>
+          {{ message.content || '\u00A0' }}
         </button>
+        <i v-if="message.banned" class="i-ri-error-warning-line" role="img" aria-label="发送失败" />
       </div>
     </div>
-
-    <!-- reset space placeholder -->
-    <div class="size-9" />
   </div>
 </template>
+
+<style scoped>
+.message {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding-right: 13%;
+}
+.message.mine {
+  flex-direction: row-reverse;
+  padding-right: 0;
+  padding-left: 13%;
+}
+.avatar {
+  width: var(--avatar-size, 38px);
+  height: var(--avatar-size, 38px);
+  border-radius: 50%;
+  object-fit: cover;
+}
+.body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.qq-chat-nickname {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.mine .qq-chat-nickname {
+  text-align: right;
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mine .line {
+  flex-direction: row-reverse;
+}
+.line i {
+  flex: none;
+  font-size: 20px;
+  color: var(--ios-red);
+}
+.qq-chat-bubble {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--cg-line);
+  padding: 8px 13px;
+  font-size: var(--bubble-size, 15px);
+  text-align: left;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--ios-card-bg);
+  user-select: text;
+}
+.qq-chat-bubble:enabled:active {
+  opacity: 0.7;
+}
+.mine .qq-chat-bubble {
+  background: var(--cg-bubble);
+  border-color: transparent;
+  color: white;
+}
+</style>

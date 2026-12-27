@@ -1,5 +1,5 @@
 <template>
-  <main class="pb-4 text-center">
+  <main>
     <slot />
     <TheFooter />
   </main>

@@ -83,42 +83,31 @@ export const useUserStore = defineStore('user', () => {
     /**
      * 消息位移
      */
-    sessionText.value = sessionText.value.split('\n').map((line) => {
-      if (line.startsWith('A')) {
-        if (line.startsWith('A!')) {
-          return `Q${line.slice(2)}`
-        }
-        return `Q${line.slice(1)}`
-      }
-      else if (line.startsWith('Q')) {
-        if (line.startsWith('Q!')) {
-          return `A${line.slice(2)}`
-        }
-        return `A${line.slice(1)}`
-      }
-      return line
-    }).join('\n')
+    sessionText.value = sessionText.value.replace(/^[AQ](?=[(!:])/gm, from => from === 'A' ? 'Q' : 'A')
 
     isMessageExchanged.value = !isMessageExchanged.value
   }
 
-  const { copy } = useClipboard()
   const toast = useIosToast()
   /**
    * 复制链接
    */
-  function copyLink() {
-    const url = new URL(window.location.href)
+  async function copyLink() {
+    const url = new URL('/user', window.location.origin)
     url.searchParams.set('meQQ', me.value.qq?.toString() || '')
     url.searchParams.set('sheQQ', she.value.qq?.toString() || '')
-    copy(url.toString()).then(() => {
+    try {
+      await navigator.clipboard.writeText(url.toString())
       toast.add({
         severity: 'success',
         summary: '复制成功',
-        detail: '已将链接复制到剪贴板',
+        detail: '链接只包含 QQ 号，不含上传图片和对话',
         life: 3000,
       })
-    })
+    }
+    catch {
+      toast.add({ severity: 'error', summary: '复制头像链接失败' })
+    }
   }
 
   return {
