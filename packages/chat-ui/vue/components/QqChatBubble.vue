@@ -96,8 +96,11 @@ const iAvatar = computed(() => {
           v-if="message.banned"
           class="i-ri-error-warning-fill text-base text-#f74c30"
         />
-        <div
-          class="qq-chat-bubble flex-1 cursor-pointer rounded-lg p-2 transition active:op-70"
+        <button
+          type="button"
+          :disabled="!message.content"
+          :aria-label="message.content ? `复制消息：${message.content}` : undefined"
+          class="qq-chat-bubble flex-1 select-text rounded-lg p-2 transition enabled:cursor-pointer enabled:active:op-70"
           text="sm left"
           dark="bg-#262626 text-white"
           :class="{
@@ -112,7 +115,7 @@ const iAvatar = computed(() => {
           <span v-else>
             &nbsp;
           </span>
-        </div>
+        </button>
       </div>
     </div>
 

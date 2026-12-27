@@ -78,11 +78,12 @@ const currentTab = computed(() => {
       <kToast
         v-for="toast in toasts"
         :key="toast.id"
+        role="status"
         position="center"
         :opened="toast.visible"
       >
         <template #button>
-          <kButton clear inline rounded @click="close(toast.id)">
+          <kButton class="whitespace-nowrap text-$ios-blue" clear inline rounded @click="close(toast.id)">
             关闭
           </kButton>
         </template>
