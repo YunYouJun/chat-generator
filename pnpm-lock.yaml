@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@yunlefun/ui':
+        specifier: 0.5.0
+        version: 0.5.0(sass@1.97.3)
       konsta:
         specifier: ^5.0.7
         version: 5.0.7
@@ -3398,6 +3401,14 @@ packages:
 
   '@xtuc/long@4.2.2':
     resolution: {integrity: sha512-NuHqBY1PB/D8xU6s/thBgOAiAP7HOYDQ32+BFZILJ8ivkUkAHQnWfn6WhL79Owj1qmUnoN/YPhktdIoucipkAQ==}
+
+  '@yunlefun/ui@0.5.0':
+    resolution: {integrity: sha512-AnyuyEkHYXMlYuPfeYSKa/n0F50DxUBVosFuHA78Pf63M7ruFVQN2LKwaP1F2YQuN5Rak/UCykfsCJmvDNt1lA==}
+    peerDependencies:
+      sass: ^1.101.0
+    peerDependenciesMeta:
+      sass:
+        optional: true
 
   abbrev@3.0.0:
     resolution: {integrity: sha512-+/kfrslGQ7TNV2ecmQwMJj/B65g5KVq1/L3SGVZ3tCYGqlzFuFCGBZJtMP99wH3NpEUyAjn0zPdPUg0D+DwrOA==}
@@ -11337,6 +11348,10 @@ snapshots:
   '@xtuc/ieee754@1.2.0': {}
 
   '@xtuc/long@4.2.2': {}
+
+  '@yunlefun/ui@0.5.0(sass@1.97.3)':
+    optionalDependencies:
+      sass: 1.97.3
 
   abbrev@3.0.0: {}
 

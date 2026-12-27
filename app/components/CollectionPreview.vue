@@ -45,7 +45,7 @@ const excerpt = computed(() => {
 }
 .collection:hover {
   border-color: var(--cg-border);
-  box-shadow: 0 6px 20px #1f4e9a12;
+  box-shadow: var(--ylf-shadow);
 }
 .sample {
   height: 156px;
@@ -86,7 +86,7 @@ const excerpt = computed(() => {
 }
 .me span {
   background: var(--cg-bubble);
-  color: white;
+  color: var(--ylf-c-text-on-accent);
 }
 .label {
   display: flex;

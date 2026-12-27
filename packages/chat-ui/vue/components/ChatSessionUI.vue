@@ -6,6 +6,7 @@ import { copyImageToClipboard } from 'copy-image-clipboard'
 import { toPng } from 'html-to-image'
 import { convertMessagesToQAText, parseQAMessage } from '~~/packages/datasets/utils'
 import { useIosToast } from '~/composables/useIosToast'
+import { copyChatText } from '~/utils/clipboard'
 import { A_AVATAR_SYMBOL, Q_AVATAR_SYMBOL } from '../constants'
 
 const props = withDefaults(defineProps<{
@@ -89,7 +90,6 @@ function copyImage() {
     })
 }
 
-const { copy } = useClipboard()
 /**
  * copy text
  * @example
@@ -103,7 +103,7 @@ function copyText() {
   }
 
   const qaText = convertMessagesToQAText(parsedQAMessages.value)
-  copy(qaText)
+  copyChatText(qaText)
     .then(() => {
       toast.add({
         severity: 'success',
@@ -127,7 +127,7 @@ function copyText() {
  */
 async function copyMessage(content: string) {
   try {
-    await navigator.clipboard.writeText(content)
+    await copyChatText(content)
     toast.add({
       severity: 'success',
       summary: '拷贝成功',

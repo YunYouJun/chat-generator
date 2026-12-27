@@ -11,15 +11,17 @@
     "dev": "nuxi dev",
     "convert": "tsx scripts/convert.ts",
     "sheet": "tsx scripts/sheet.ts",
-    "generate": "nuxi generate",
+    "generate": "npm run convert && nuxi generate",
     "prepare": "nuxi prepare",
     "preview": "nuxi preview",
     "start": "node .output/server/index.mjs",
     "start:generate": "npx serve .output/public",
     "lint": "eslint .",
+    "test:navigation": "tsx --test packages/cloud-navigation/navigation.test.ts",
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
+    "@yunlefun/ui": "0.5.0",
     "konsta": "^5.0.7"
   },
   "devDependencies": {

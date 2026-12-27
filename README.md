@@ -13,6 +13,10 @@
 - Joker
   - Gif 生成器
 
+## 云乐坊 Web 与原生导航
+
+[Chat 配置](./app/config/navigation.ts) 定义合集、编辑、随机、设置，以及帮助和外观操作。[可复用组件和接入示例](./packages/cloud-navigation/README.md) 支持浏览器直接渲染及云乐坊 iOS 原生接管。运行 `pnpm test:navigation` 验证页面归属、配置转换、事件分发与安全区。
+
 ## 页面直达检查
 
 Nuxt 为固定页面和 `packages/datasets/toc.json` 中的每个合集生成独立的 `index.html`。新增固定页面时同步更新 `nuxt.config.ts` 中的 `nitro.prerender.routes`。

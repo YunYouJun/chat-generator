@@ -138,6 +138,6 @@ const iAvatar = computed(() => {
 .mine .qq-chat-bubble {
   background: var(--cg-bubble);
   border-color: transparent;
-  color: white;
+  color: var(--ylf-c-text-on-accent);
 }
 </style>

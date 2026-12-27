@@ -6,7 +6,7 @@ body,
   overflow: hidden;
   background: var(--cg-c-bg);
   color: var(--ios-label);
-  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: var(--ylf-font-ui);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -24,8 +24,8 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ios-blue);
-  outline-offset: 3px;
+  outline: var(--ylf-ring-width) solid var(--ylf-ring-color);
+  outline-offset: var(--ylf-ring-offset);
 }
 
 .cg-shell {
@@ -41,7 +41,13 @@ button:disabled {
   flex: 1;
   overflow: auto;
   overscroll-behavior-y: contain;
-  padding-bottom: var(--sab);
+  padding-left: var(--ylf-host-left, env(safe-area-inset-left, 0px));
+  padding-right: var(--ylf-host-right, env(safe-area-inset-right, 0px));
+  padding-bottom: calc(var(--sab) + var(--cg-tabbar-space));
+}
+
+.ylf-native .cg-viewport {
+  padding-top: var(--sat);
 }
 
 .cg-page {
@@ -82,7 +88,7 @@ button:disabled {
   background: var(--ios-card-bg);
   border: 1px solid var(--cg-line);
   border-radius: var(--ios-radius-lg);
-  box-shadow: 0 2px 5px rgb(31 56 99 / 3%);
+  box-shadow: var(--ylf-shadow-sm);
   min-width: 0;
 }
 
@@ -106,7 +112,7 @@ button:disabled {
 .cg-btn {
   min-height: 44px;
   border: 1px solid var(--cg-border);
-  border-radius: 10px;
+  border-radius: var(--ylf-control-radius-sm);
   padding: 0 16px;
   background: var(--ios-card-bg);
 }
@@ -128,7 +134,7 @@ button:disabled {
 .cg-btn.primary {
   background: var(--cg-primary);
   border-color: transparent;
-  color: white;
+  color: var(--ylf-c-text-on-accent);
 }
 .cg-btn:disabled,
 .cg-text-btn:disabled {
@@ -142,7 +148,7 @@ button:disabled {
     border-color: var(--ios-blue);
   }
   .cg-btn.primary:not(:disabled):hover {
-    background: #154ddc;
+    background: var(--ylf-c-brand-hover);
   }
   .cg-text-btn:not(:disabled):hover {
     text-decoration: underline;
@@ -170,9 +176,6 @@ button:disabled {
   }
   .cg-title > i {
     font-size: 19px;
-  }
-  .cg-viewport {
-    padding-bottom: calc(var(--sab) + 60px);
   }
   .cg-btn {
     padding-inline: 10px;

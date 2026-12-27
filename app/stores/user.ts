@@ -1,6 +1,7 @@
 import { useStorage } from '@vueuse/core'
 import { acceptHMRUpdate, defineStore } from 'pinia'
 import { useRoute } from 'vue-router'
+import { copyChatText } from '~/utils/clipboard'
 
 export interface UserInfo {
   /**
@@ -97,7 +98,7 @@ export const useUserStore = defineStore('user', () => {
     url.searchParams.set('meQQ', me.value.qq?.toString() || '')
     url.searchParams.set('sheQQ', she.value.qq?.toString() || '')
     try {
-      await navigator.clipboard.writeText(url.toString())
+      await copyChatText(url.toString())
       toast.add({
         severity: 'success',
         summary: '复制成功',
